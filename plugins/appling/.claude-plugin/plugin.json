@@ -1,0 +1,10 @@
+{
+  "name": "appling",
+  "version": "1.0.0",
+  "description": "Save and update apps, files and links made with AI as applings in the Appling macOS app. Runs only when you invoke it.",
+  "author": {
+    "name": "Marquise Works LLC",
+    "url": "https://appling.app"
+  },
+  "homepage": "https://appling.app"
+}

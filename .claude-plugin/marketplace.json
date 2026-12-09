@@ -1,0 +1,14 @@
+{
+  "name": "appling",
+  "owner": { "name": "Marquise Works LLC", "url": "https://appling.app" },
+  "metadata": { "description": "The Appling skill for Claude Code: save what you build as one-click apps in Appling for Mac." },
+  "plugins": [
+    {
+      "name": "appling",
+      "source": "./plugins/appling",
+      "description": "Save the current project, file or link as an appling in the Appling Mac app, with how it starts and a link back to this session. Needs Appling for Mac (free trial at appling.app).",
+      "homepage": "https://appling.app",
+      "category": "productivity"
+    }
+  ]
+}
