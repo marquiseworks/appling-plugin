@@ -40,7 +40,7 @@ APP_BUNDLE_ID = "com.marquiseworks.appling"
 
 def app_installed() -> bool:
     """True when the Appling Mac app is on this Mac. Skipped (True) when a registry override is set."""
-    if os.environ.get("APPLING_REGISTRY") or os.environ.get("PROJECT_ATLAS_REGISTRY"):
+    if os.environ.get("APPLING_REGISTRY"):
         return True
     test_path = os.environ.get("APPLING_APP_PATH_FOR_TESTS")
     if test_path is not None:  # tests only: replaces the real lookup
@@ -58,28 +58,10 @@ def app_installed() -> bool:
 
 
 def registry_path() -> Path:
-    override = os.environ.get("APPLING_REGISTRY") or os.environ.get("PROJECT_ATLAS_REGISTRY")
+    override = os.environ.get("APPLING_REGISTRY")
     if override:
         return Path(override).expanduser().resolve()
-    support = Path.home() / "Library" / "Application Support"
-    migrate_legacy_support(support / "Project Atlas", support / "Appling")
-    return support / "Appling" / "projects.json"
-
-
-def migrate_legacy_support(legacy: Path, current: Path) -> None:
-    """Move data from the pre-rename Project Atlas folder once, rewriting paths that pointed inside it."""
-    if current.exists() or not legacy.is_dir():
-        return
-    try:
-        os.rename(legacy, current)
-    except FileExistsError:
-        return
-    registry = current / "projects.json"
-    if registry.exists():
-        text = registry.read_text(encoding="utf-8")
-        updated = text.replace(f"{legacy}/", f"{current}/")
-        if updated != text:
-            atomic_write(registry, json.loads(updated))
+    return Path.home() / "Library" / "Application Support" / "Appling" / "projects.json"
 
 
 @contextlib.contextmanager
@@ -773,7 +755,7 @@ def remove_project(args: argparse.Namespace) -> int:
         if owned_by_appling(target, folder):
             with contextlib.suppress(OSError):
                 Path(target).unlink()
-    if not (os.environ.get("APPLING_REGISTRY") or os.environ.get("PROJECT_ATLAS_REGISTRY")):
+    if not (os.environ.get("APPLING_REGISTRY")):
         remove_dock_launchers(str(project.get("id", "")))
     print(f"Removed '{project.get('name')}' from Appling. Its files were not touched.")
     if project.get("launch", {}).get("kind") == "command":
