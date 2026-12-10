@@ -1,10 +1,24 @@
 {
   "name": "appling",
-  "version": "1.0.0",
-  "description": "Save and update apps, files and links made with AI as applings in the Appling macOS app. Runs only when you invoke it.",
+  "displayName": "Appling",
+  "version": "1.0.1",
+  "description": "Save the project, file or link you're working on to Appling, a Mac launcher for the apps you build with AI. Requires Appling for Mac, a paid app: free 7-day trial, then $19 once.",
   "author": {
     "name": "Marquise Works LLC",
     "url": "https://appling.app"
   },
-  "homepage": "https://appling.app"
+  "homepage": "https://appling.app",
+  "repository": "https://github.com/marquiseworks/appling-plugin",
+  "license": "LicenseRef-Appling",
+  "keywords": [
+    "appling",
+    "macos",
+    "launcher",
+    "localhost",
+    "developer-tools"
+  ],
+  "documentationUrl": "https://appling.app/docs/connect-claude-code",
+  "supportUrl": "https://appling.app/support",
+  "privacyPolicyUrl": "https://appling.app/privacy",
+  "termsOfServiceUrl": "https://appling.app/terms"
 }

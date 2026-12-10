@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Appling is the user's Mac launchpad for things made with AI. Each saved item is an **appling**: an app or tool folder, a single file (report, HTML page, document) or a link. Save or update one only when the user explicitly invokes this skill. Never scan other folders, projects or chats.
 
-Always use the bundled helper; never edit Appling's JSON list yourself:
+Always use the bundled helper; never edit Appling's data files yourself:
 
 ```bash
 python3 <skill-directory>/scripts/appling.py <command> …
