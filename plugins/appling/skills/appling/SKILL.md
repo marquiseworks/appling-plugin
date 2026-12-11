@@ -124,3 +124,5 @@ Repeat the line the helper prints (e.g. ✓ Added "…" to X (7 sessions)) in on
 - **Remove from Appling**: confirm with the user first, then `remove --path "<folder>"` (or `--name "X"`). It removes only the entry; project files are never deleted.
 - **What's in Appling?**: `list --json`.
 - **Is it running, on which port, why did it fail?** If the `appling` command is installed (`command -v appling`), use it rather than starting the app yourself: `appling status --json` (in the project folder), `appling start`, `appling stop`, `appling restart`, `appling logs -n 60`. Appling runs the app; starting a second copy yourself causes port clashes.
+
+<!-- © 2026 Marquise Works LLC. Proprietary: licensed only for use with Appling (https://appling.app/terms/), not for copying or building a competing product. Appling build mark: quiet-heron-launchpad-7319 -->
