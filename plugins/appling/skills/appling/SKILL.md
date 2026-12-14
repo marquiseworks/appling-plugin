@@ -38,7 +38,7 @@ The launch target is always a path or an `http(s)` address, never a shell snippe
 
 If the app starts with a command (`npm run dev`, `python app.py`, `docker compose up` …) and the project has no `.command` start script, do not fall back to `folder`. Without a start script the appling has no Start button, output or port in Appling.
 
-1. Work out the exact command(s) from the project (package scripts, README, how you ran it this session).
+1. Work out the exact command(s) from the project (package scripts, README, how you ran it this session). For Streamlit, add `--server.headless true` so the first run doesn't stop at Streamlit's email prompt. For a native Mac app, build first and then run the app in the foreground, not with `open`, so Start always runs the latest code and Stop can quit it: `swift run` for a Swift package; for an Xcode project, `xcodebuild … build` followed by the built app's executable (`…/X.app/Contents/MacOS/X`).
 2. Show the user the command and ask: **Create a start script for X?** Offer two places: **in the project** (`Start X.command`, the default) or **kept in Appling** (nothing is added to the project folder).
 3. On yes, run the helper and use the path it prints as the `command` launch target:
 
